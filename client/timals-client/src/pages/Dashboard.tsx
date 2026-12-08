@@ -11,12 +11,14 @@ function Dashboard() {
     const [categories, setCategories] = useState<Category[]>([]);
 
     const [newCategoryName, setNewCategoryName] = useState('');
+    const [deletingId, setDeletingId] = useState<number | null>(null);
 
     const [isLoading, setIsLoading] = useState(true);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const [error, setError] = useState<string | null>(null);
     const [submitError, setSubmitError] = useState<string | null>(null);
+    const [deleteError, setDeleteError] = useState<string | null>(null);
 
     useEffect( () => {
 
@@ -62,6 +64,21 @@ function Dashboard() {
             
     };
 
+    const handleDeleteCategory = async (id: number) => {
+        setDeletingId(id);
+        setDeleteError(null);
+
+        try {
+            await apiClient.delete(`/categories/${id}`);
+            setCategories( (prev) => prev.filter( (category) => category.id !== id) );
+        } catch {
+            setDeleteError('Cant delete data');
+        } finally {
+            setDeleteError(null);
+        }
+
+
+    };
 
 
     if (isLoading) {
@@ -96,11 +113,13 @@ function Dashboard() {
             {submitError && <p>{submitError}</p>}
         </form>
 
+        {deleteError && <p>{deleteError}</p>}
         <ul>
             {categories.map( (category) => (
-                <li key={category.id}>{category.name}</li>
+                <li key={category.id}>{category.name} <button disabled={deletingId === category.id} onClick={ () => handleDeleteCategory(category.id) }>Delete</button> </li>
                 ) ) }
         </ul>
+        
 
 
         </>
