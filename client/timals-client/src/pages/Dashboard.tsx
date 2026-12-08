@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type SyntheticEvent } from "react";
 
 import { useAuth } from "../context/AuthContext";
 import apiClient from "../api/axios";
@@ -10,9 +10,13 @@ function Dashboard() {
     const [user, setUser] = useState<User | null>(null);
     const [categories, setCategories] = useState<Category[]>([]);
 
+    const [newCategoryName, setNewCategoryName] = useState('');
+
     const [isLoading, setIsLoading] = useState(true);
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const [error, setError] = useState<string | null>(null);
+    const [submitError, setSubmitError] = useState<string | null>(null);
 
     useEffect( () => {
 
@@ -33,6 +37,31 @@ function Dashboard() {
         fetchData();
     }, []);
     
+    const handleAddCategory = async (e: SyntheticEvent) => {
+            e.preventDefault();
+
+            if (!newCategoryName.trim()) {
+                return;
+            } else {
+                setIsSubmitting(true);
+                setSubmitError(null);
+            }
+
+            try{
+                const response = await apiClient.post<Category>('/categories/', {
+                    name: newCategoryName,
+                });
+
+                setCategories( (prev) => [...prev, response.data])
+                setNewCategoryName('');
+            } catch {
+                setSubmitError('Error during submit');
+            } finally {
+                setIsSubmitting(false);
+            }
+            
+    };
+
 
 
     if (isLoading) {
@@ -56,7 +85,16 @@ function Dashboard() {
 
         <p>User: {user?.first_name ?? user?.username}</p>
         <p>Email: {user?.email}</p>
-    
+
+        <form onSubmit={handleAddCategory}>
+            <input type="text" 
+            placeholder="Enter new Category name"
+            value={newCategoryName}
+            onChange={ (e) => setNewCategoryName(e.target.value)}
+            required/>
+            <button type="submit" disabled={isSubmitting}>Submit</button>
+            {submitError && <p>{submitError}</p>}
+        </form>
 
         <ul>
             {categories.map( (category) => (
