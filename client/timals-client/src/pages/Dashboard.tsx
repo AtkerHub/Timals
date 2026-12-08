@@ -5,6 +5,7 @@ import apiClient from "../api/axios";
 import { type User, type Category } from '../types/models'
 import CategoryForm from "../components/CategoryForm";
 import CategoryList from "../components/CategoryList";
+import CalendarEvents from "../components/CalendarEvents";
 
 function Dashboard() {
     const { logout } = useAuth();
@@ -74,6 +75,7 @@ function Dashboard() {
 
         <CategoryList categories={categories} onCategoryUpdated={handleEditCategory} onCategoryDeleted={handleDeleteCategory}/>
 
+        <CalendarEvents/>
         </>
     );
 }

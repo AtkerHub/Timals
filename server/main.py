@@ -238,7 +238,7 @@ async def read_calendar_events(start_date: date | None = None, end_date: date | 
 
     #if - simple event, else cyclical event
     for event in db_events:
-        if event.repeat is None:
+        if not event.repeat :
             if event.start_time.date() >= start_date:
                 final_events.append(CalendarEventSimpleResponse.model_validate(event))
         else:
@@ -793,7 +793,7 @@ async def admin_read_calendar_events(user_id: int, start_date: date | None = Non
 
     #if - simple event, else cyclical event
     for event in db_events:
-        if event.repeat is None:
+        if not event.repeat:
             if event.start_time >= start_date:
                 final_events.append(event)
         else:
