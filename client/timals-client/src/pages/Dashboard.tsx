@@ -11,13 +11,17 @@ function Dashboard() {
     const [categories, setCategories] = useState<Category[]>([]);
 
     const [newCategoryName, setNewCategoryName] = useState('');
+    const [editingId, setEditingId] = useState<number | null>(null);
+    const [editingName, setEditingName] = useState('');
     const [deletingId, setDeletingId] = useState<number | null>(null);
 
     const [isLoading, setIsLoading] = useState(true);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [isUpdating, setIsUpdating] = useState(false);
 
     const [error, setError] = useState<string | null>(null);
     const [submitError, setSubmitError] = useState<string | null>(null);
+    const [updateError, setUpdateError] = useState<string | null>(null);
     const [deleteError, setDeleteError] = useState<string | null>(null);
 
     useEffect( () => {
@@ -64,6 +68,38 @@ function Dashboard() {
             
     };
 
+
+    const startEditing = (category: Category) => {
+        setEditingId(category.id);
+        setEditingName(category.name);
+        setUpdateError(null);
+    }
+
+    const cancelEditing =() => {
+        setEditingId(null);
+        setEditingName('');
+        setUpdateError(null);
+    }
+
+    const handleEditCategory = async (id: number) => {
+        setIsUpdating(true);
+        setUpdateError(null);
+
+        try {
+            const response = await apiClient.patch<Category>(`/categories/${id}`, {
+                name: editingName.trim() || null,
+            })
+
+            setCategories( (prev) => prev.map( (category) => (category.id === id ? response.data : category) ) );
+
+            setEditingId(null);
+        } catch {
+            setUpdateError('Cant update data');
+        } finally {
+            setIsUpdating(false);
+        }
+    };
+
     const handleDeleteCategory = async (id: number) => {
         setDeletingId(id);
         setDeleteError(null);
@@ -74,10 +110,8 @@ function Dashboard() {
         } catch {
             setDeleteError('Cant delete data');
         } finally {
-            setDeleteError(null);
+            setDeletingId(null);
         }
-
-
     };
 
 
@@ -113,15 +147,27 @@ function Dashboard() {
             {submitError && <p>{submitError}</p>}
         </form>
 
+        {updateError && <p>{updateError}</p>}
         {deleteError && <p>{deleteError}</p>}
         <ul>
             {categories.map( (category) => (
-                <li key={category.id}>{category.name} <button disabled={deletingId === category.id} onClick={ () => handleDeleteCategory(category.id) }>Delete</button> </li>
-                ) ) }
+                <li key={category.id}>
+                    {editingId === category.id ? (
+                        <>
+                        <input type="test" value={editingName} onChange={ (e) => setEditingName(e.target.value) }/>
+                        <button disabled={isUpdating} onClick={ () => handleEditCategory(category.id) }>Save</button>
+                        <button disabled={isUpdating} onClick={cancelEditing}>Cancel</button>
+                        </>
+                    ) : (
+                        <>
+                        {category.name}
+                        <button onClick={ () => startEditing(category) }>Edit</button> 
+                        <button disabled={deletingId === category.id} onClick={ () => handleDeleteCategory(category.id) }>Delete</button>
+                        </>
+                    )}
+                </li>
+             ) ) }
         </ul>
-        
-
-
         </>
     );
 }
