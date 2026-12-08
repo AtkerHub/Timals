@@ -68,14 +68,23 @@ function Dashboard() {
         <p>Timals Dashboard</p>
         <button onClick={logout}>Logout</button>
 
+        <br/>
+
+        <h2>User info</h2>
         <p>User: {user?.first_name ?? user?.username}</p>
         <p>Email: {user?.email}</p>
 
+        <br/>
+
+        <h2>Categories</h2>
         <CategoryForm onCategoryAdded={handleAddCategory}/>
 
         <CategoryList categories={categories} onCategoryUpdated={handleEditCategory} onCategoryDeleted={handleDeleteCategory}/>
-
-        <CalendarEvents/>
+        
+        <br/>
+        
+        <h2>Calendar</h2>
+        <CalendarEvents categories={categories}/>
         </>
     );
 }

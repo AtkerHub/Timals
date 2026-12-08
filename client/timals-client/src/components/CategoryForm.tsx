@@ -7,14 +7,14 @@ interface CategoryFormProps {
 }
 
 function CategoryForm( {onCategoryAdded}: CategoryFormProps ) {
-    const [newCategoryName, setNewCategoryName] = useState('');
+    const [categoryName, setCategoryName] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState<string | null>(null);
 
     const handleAddCategory = async (e: SyntheticEvent) => {
                 e.preventDefault();
 
-                if (!newCategoryName.trim()) {
+                if (!categoryName.trim()) {
                     return;
                 } else {
                     setIsSubmitting(true);
@@ -23,11 +23,11 @@ function CategoryForm( {onCategoryAdded}: CategoryFormProps ) {
 
                 try{
                     const response = await apiClient.post<Category>('/categories/', {
-                        name: newCategoryName,
+                        name: categoryName,
                     });
 
                     onCategoryAdded(response.data)
-                    setNewCategoryName('');
+                    setCategoryName('');
                 } catch {
                     setSubmitError('Error during submit');
                 } finally {
@@ -40,8 +40,8 @@ function CategoryForm( {onCategoryAdded}: CategoryFormProps ) {
         <form onSubmit={handleAddCategory}>
             <input type="text" 
             placeholder="Enter new Category name"
-            value={newCategoryName}
-            onChange={ (e) => setNewCategoryName(e.target.value)}
+            value={categoryName}
+            onChange={ (e) => setCategoryName(e.target.value)}
             required/>
             <button type="submit" disabled={isSubmitting}>Submit</button>
             {submitError && <p>{submitError}</p>}
