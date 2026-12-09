@@ -6,6 +6,7 @@ import { type User, type Category } from '../types/models'
 import CategoryForm from "../components/CategoryForm";
 import CategoryList from "../components/CategoryList";
 import CalendarEvents from "../components/CalendarEvents";
+import Timer from "../components/Timer";
 
 function Dashboard() {
     const { logout } = useAuth();
@@ -85,6 +86,8 @@ function Dashboard() {
         
         <h2>Calendar</h2>
         <CalendarEvents categories={categories}/>
+
+        <Timer/>
         </>
     );
 }

@@ -35,13 +35,6 @@ function CalendarEvents( {categories}: CalendarEventsProps ) {
         return <p>Loading...</p>;
     }
     
-    if (error) {
-        return (
-        <div>
-            <p>{error}</p>
-        </div>
-        );
-    }
 
     return (
         <>
