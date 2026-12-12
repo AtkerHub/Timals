@@ -654,7 +654,7 @@ async def delete_activity_log(activity_log_id: int, current_user: User = Depends
         raise HTTPException(status_code = 404, detail = "Activity Log not found")
 
     db.delete(db_activity_log)
-    db.commit
+    db.commit()
 
     return {"detail": "Activity Log successfully deleted"}
     
@@ -1148,7 +1148,7 @@ async def admin_delete_activity_log(activity_log_id: int, admin_user: User = Dep
         raise HTTPException(status_code = 404, detail = "Activity Log not found")
 
     db.delete(db_activity_log)
-    db.commit
+    db.commit()
 
     return {"detail": "Activity Log successfully deleted by Administrator"}
 
