@@ -6,6 +6,11 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Layout from "./components/Layout";
+import CalendarPage from "./pages/CalendarPage";
+import TrackerPage from "./pages/TrackerPage";
+import TimerPage from "./pages/TimerPage";
+import ProfilePage from "./pages/ProfilePage";
 
 function App () {
 
@@ -21,8 +26,14 @@ function App () {
 
                 {/* Protected Routes */}
                 <Route element = {<ProtectedRoute/>}>
-                    <Route path = "/dashboard" element = {<Dashboard/>}/>
-                    <Route path = "*" element = {<Navigate to="/dashboard" replace/>}/>
+                    <Route element = {<Layout/>}>
+                        <Route path = "/dashboard" element = {<Dashboard/>}/>
+                        <Route path = "/calendar" element = {<CalendarPage/>}/>
+                        <Route path = "/tracker" element = {<TrackerPage/>}/>
+                        <Route path = "/timer" element = {<TimerPage/>}/>
+                        <Route path = "/profile" element = {<ProfilePage/>}/>
+                        <Route path = "*" element = {<Navigate to="/dashboard" replace/>}/>
+                    </Route>
                 </Route>
 
             </Routes>
