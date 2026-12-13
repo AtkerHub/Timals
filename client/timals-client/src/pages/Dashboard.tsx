@@ -19,7 +19,6 @@ function Dashboard() {
 
     const [error, setError] = useState<string | null>(null);
 
-
     useEffect( () => {
 
         const fetchData = async () => {
@@ -88,8 +87,11 @@ function Dashboard() {
         <h2>Calendar</h2>
         <CalendarEvents categories={categories}/>
 
-        <Timer/>
+        <Timer allowManage={false}/>
 
+        <br/>
+
+        <h2>Activity Tracker</h2>
         <ActivityTracker categories={categories}/>
         </>
     );
