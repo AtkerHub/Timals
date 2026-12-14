@@ -7,7 +7,6 @@ import CategoryForm from "../components/CategoryForm";
 import CategoryList from "../components/CategoryList";
 import CalendarEvents from "../components/CalendarEvents";
 import Timer from "../components/Timer";
-import ActivityTracker from "../components/ActivityTracker";
 
 function Dashboard() {
     const { logout } = useAuth();
@@ -91,8 +90,6 @@ function Dashboard() {
 
         <br/>
 
-        <h2>Activity Tracker</h2>
-        <ActivityTracker categories={categories}/>
         </>
     );
 }

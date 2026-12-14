@@ -1,14 +1,15 @@
-import { useEffect, useState, type SyntheticEvent } from "react";
+import { act, useEffect, useState, type SyntheticEvent } from "react";
 import type { ActivityLog } from "../types/models";
 import apiClient from "../api/axios";
 
 interface ActivityLogsProps {
     activityId: number,
+    onStreakChange: (activityId: number, streak: number) => void;
 }
 
 type RangeFilter = '30days' | 'year' | 'all';
 
-function ActivityLogs( {activityId}: ActivityLogsProps) {
+function ActivityLogs( {activityId, onStreakChange}: ActivityLogsProps) {
     const [logs, setLogs] = useState<ActivityLog[]>([]);
     
     const [rangeFilter, setRangeFilter] = useState<RangeFilter>('30days');
@@ -89,9 +90,32 @@ function ActivityLogs( {activityId}: ActivityLogsProps) {
         
     }
 
+    const calculateLongestStreak = (logsList: ActivityLog[]) => {
+        let currentStreak = 0;
+        let maxStreak = 0;
+
+        for (const log of logsList) {
+            if (log.finished) {
+                currentStreak += 1;
+                if(currentStreak > maxStreak) {
+                    maxStreak = currentStreak;
+                }
+            } else {
+                currentStreak = 0;
+            }
+        }
+        return maxStreak;
+    }
+
+    useEffect( () => {
+        const streak = calculateLongestStreak(logs);
+        onStreakChange(activityId, streak);
+    }, [logs, activityId, onStreakChange] )
+
     return (
         <>
         <select 
+        value={rangeFilter}
         onChange={ (e) => setRangeFilter(e.target.value as RangeFilter)}
         >
             <option value="30days">30 days</option>
@@ -118,14 +142,13 @@ function ActivityLogs( {activityId}: ActivityLogsProps) {
         {isLoading ? (
             <p>Loading logs...</p>
         ) : logs.length > 0 ? (
-            <div>
+            <div style={{ display: 'flex', gap: '6px', overflowX: 'auto', maxWidth: '100%'}}>
                 {logs.map( (log) => (
-                    <label key={log.id} style={ { display: 'block' } }>
+                    <label key={log.id} title={log.date} style={ { flexShrink: 0 } }>
                         <input type="checkbox"
                         checked={log.finished}
                         disabled={togglingId === log.id}
                         onChange={ () => handleToggleLog(log)}/>
-                        {log.date}
                     </label>
                 ))}
             </div>

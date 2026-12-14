@@ -39,7 +39,7 @@ function TimerPresetEditForm( {preset, onPresetUpdated, onCancel}: TimerPresetEd
 
             onPresetUpdated(response.data);
         } catch {
-            setUpdateError('Error during submit');
+            setUpdateError('Error during update');
         } finally {
             setIsUpdating(false);
         }
