@@ -7,16 +7,18 @@ import CategoryForm from "../components/CategoryForm";
 import CategoryList from "../components/CategoryList";
 import CalendarEvents from "../components/CalendarEvents";
 import Timer from "../components/Timer";
+import { useCategories } from "../context/CategoryContext";
 
 function Dashboard() {
     const { logout } = useAuth();
 
     const [user, setUser] = useState<User | null>(null);
-    const [categories, setCategories] = useState<Category[]>([]);
 
     const [isLoading, setIsLoading] = useState(true);
 
     const [error, setError] = useState<string | null>(null);
+
+    const { categories, handleAddCategory, handleEditCategory, handleDeleteCategory } = useCategories();
 
     useEffect( () => {
 
@@ -24,9 +26,6 @@ function Dashboard() {
             try {
                 const getUser = await apiClient.get<User>('/users/me');
                 setUser(getUser.data);
-
-                const getCategories = await apiClient.get<Category[]>('/categories/');
-                setCategories(getCategories.data);
             } catch {
                 setError('Cant fetch data');
             } finally {
@@ -36,18 +35,7 @@ function Dashboard() {
 
         fetchData();
     }, []);
-    
-    const handleAddCategory = (newCategory: Category) => {
-        setCategories( (prev) => [...prev, newCategory] )
-    };
 
-    const handleEditCategory = (updatedCategory: Category) => {
-        setCategories( (prev) => prev.map( (category) => (category.id === updatedCategory.id ? updatedCategory : category) ) );
-    };
-
-    const handleDeleteCategory = (deletedId: number) => {
-        setCategories( (prev) => prev.filter( (category) => category.id !== deletedId) );
-    }
 
     if (isLoading) {
         return <p>Loading...</p>;
@@ -83,9 +71,6 @@ function Dashboard() {
         
         <br/>
         
-        <h2>Calendar</h2>
-        <CalendarEvents categories={categories}/>
-
         <Timer allowManage={false}/>
 
         <br/>
