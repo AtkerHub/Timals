@@ -1,0 +1,49 @@
+.tracker-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.tracker-page-header {
+  padding: 20px 24px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.tracker-page-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.tracker-page-subtitle {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.tracker-page-card {
+  padding: 20px 24px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.tracker-page-status {
+  padding: 24px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.tracker-page-error {
+  padding: 16px 20px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-lg);
+  color: var(--danger);
+  font-size: 14px;
+}

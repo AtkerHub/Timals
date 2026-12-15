@@ -1,6 +1,7 @@
-import { act, useEffect, useState, type SyntheticEvent } from "react";
-import type { ActivityLog } from "../types/models";
-import apiClient from "../api/axios";
+import { useEffect, useState, type SyntheticEvent } from "react";
+import type { ActivityLog } from "../../types/models";
+import apiClient from "../../api/axios";
+import "./ActivityTracker.css";
 
 interface ActivityLogsProps {
     activityId: number,
@@ -114,47 +115,80 @@ function ActivityLogs( {activityId, onStreakChange}: ActivityLogsProps) {
 
     return (
         <>
-        <select 
-        value={rangeFilter}
-        onChange={ (e) => setRangeFilter(e.target.value as RangeFilter)}
-        >
-            <option value="30days">30 days</option>
-            <option value="year">This year</option>
-            <option value="all">All time</option>
-        </select>
+        <div className="activity-logs">
+            <div className="activity-logs-controls">
+                <select
+                className="activity-logs-select" 
+                value={rangeFilter}
+                onChange={ (e) => setRangeFilter(e.target.value as RangeFilter)}
+                >
+                    <option value="30days">30 days</option>
+                    <option value="year">This year</option>
+                    <option value="all">All time</option>
+                </select>
 
-        <input type="number"
-        value={daysToGenerate}
-        min={1}
-        onChange={ (e) => setDaysToGenerate(e.target.value)}
-        required
-        />
+                <input 
+                className="activity-logs-input"
+                type="number"
+                value={daysToGenerate}
+                min={1}
+                onChange={ (e) => setDaysToGenerate(e.target.value)}
+                required
+                />
 
-        <button type="button"
-        disabled={isGenerating}
-        onClick={handleGenerateLogs}
-        >
-            Generate days
-        </button>
+                <button 
+                type="button"
+                className="activity-logs-generate-btn"
+                disabled={isGenerating}
+                onClick={handleGenerateLogs}
+                >
+                    {isGenerating ? 'Generating...' :'Generate days'}
+                </button>
+            </div>
 
-        {error && <p>{error}</p>}
+            {error && <p className="tracker-error">{error}</p>}
 
-        {isLoading ? (
-            <p>Loading logs...</p>
-        ) : logs.length > 0 ? (
-            <div style={{ display: 'flex', gap: '6px', overflowX: 'auto', maxWidth: '100%'}}>
+            {isLoading ? (
+                <p className="tracker-status">Loading logs...</p>
+            ) : logs.length > 0 ? (
+            <div className="activity-logs-strip">
                 {logs.map( (log) => (
-                    <label key={log.id} title={log.date} style={ { flexShrink: 0 } }>
-                        <input type="checkbox"
+                    <label 
+                    key={log.id} 
+                    title={log.date} 
+                    className={`activity-log-tile ${log.finished ? 'is-finished' : ''} ${togglingId == log.id ? 'is-disabled' : ''}`}
+                    >
+                        <input 
+                        type="checkbox"
+                        className="activity-log-checkbox"
                         checked={log.finished}
                         disabled={togglingId === log.id}
-                        onChange={ () => handleToggleLog(log)}/>
+                        onChange={ () => handleToggleLog(log)}
+                        />
+                        {log.finished && <span className="activity-log-check">✓</span>}
                     </label>
                 ))}
             </div>
-        ) : (
-            <p>No logs yet</p>
-        )}
+            ) : (
+            <p className="tracker-empty">No logs yet</p>
+            )}
+
+
+
+        </div>
+
+
+
+
+        
+
+        
+
+        
+
+        
+
+        
         </>
         
     );

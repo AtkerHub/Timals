@@ -1,0 +1,80 @@
+.activity-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.activity-form-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.activity-form-input {
+  flex: 1;
+  min-width: 180px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.activity-form-select {
+  min-width: 150px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.activity-form-input:focus,
+.activity-form-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.activity-form-submit {
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s, opacity 0.15s;
+}
+
+.activity-form-submit:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.activity-form-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.activity-form-cancel {
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.activity-form-cancel:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.activity-form-error {
+  font-size: 13px;
+  color: var(--danger);
+}

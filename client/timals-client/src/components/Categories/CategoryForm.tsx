@@ -1,6 +1,7 @@
 import { useState, type SyntheticEvent } from "react";
-import type { Category } from "../types/models";
-import apiClient from "../api/axios";
+import type { Category } from "../../types/models";
+import apiClient from "../../api/axios";
+import "./Categories.css";
 
 interface CategoryFormProps {
     onCategoryAdded: (newCategory: Category) => void;
@@ -37,14 +38,26 @@ function CategoryForm( {onCategoryAdded}: CategoryFormProps ) {
         };
 
     return (
-        <form onSubmit={handleAddCategory}>
-            <input type="text" 
-            placeholder="Enter new Category name"
-            value={categoryName}
-            onChange={ (e) => setCategoryName(e.target.value)}
-            required/>
-            <button type="submit" disabled={isSubmitting}>Submit</button>
-            {submitError && <p>{submitError}</p>}
+        <form className="category-form" onSubmit={handleAddCategory}>
+            <div className="category-form-row">
+                <input 
+                className="category-input"
+                type="text" 
+                placeholder="Enter new Category name"
+                value={categoryName}
+                onChange={ (e) => setCategoryName(e.target.value)}
+                required
+                />
+
+                <button
+                className="category-submit-btn"
+                type="submit" 
+                disabled={isSubmitting}
+                >
+                    {isSubmitting ? 'Adding...' : 'Add'}
+                </button>
+            </div>
+            {submitError && <p className="category-error">{submitError}</p>}
         </form>
     )
 }

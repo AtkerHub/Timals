@@ -1,0 +1,59 @@
+:root {
+  --bg-app: #0b0c10;
+  --bg-surface: #17181f;
+  --bg-elevated: #22242e;
+  --bg-hover: #2c2f3c;
+
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+
+  --border-subtle: #2a2c38;
+  --border-strong: #3d4052;
+
+  --accent: #4fd1c5;
+  --accent-hover: #38b2ac;
+  --accent-soft: rgba(79, 209, 197, 0.16);
+  --accent-text: #062826;
+
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.15);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-app: #f2f4f7;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f8fafc;
+  --bg-hover: #eef2f6;
+
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+
+  --border-subtle: #e5e7eb;
+  --border-strong: #cbd5e1;
+
+  /* Ciemniejszy seledyn dla dobrego kontrastu na białym tle */
+  --accent: #0d9488;
+  --accent-hover: #0f766e;
+  --accent-soft: rgba(13, 148, 136, 0.12);
+  --accent-text: #ffffff;
+
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.1);
+
+  --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.06);
+
+  color-scheme: light;
+}

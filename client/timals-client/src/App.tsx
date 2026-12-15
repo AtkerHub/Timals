@@ -2,15 +2,15 @@
 import { BrowserRouter, Route, Routes, Navigate} from "react-router-dom";
 
 // File imports
-import Login from "./pages/Login";
-import Dashboard from "./pages/Dashboard";
+import Login from "./pages/LoginPage/Login";
+import Dashboard from "./pages/Dashboard/Dashboard";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
-import Layout from "./components/Layout";
-import CalendarPage from "./pages/CalendarPage";
-import TrackerPage from "./pages/TrackerPage";
-import TimerPage from "./pages/TimerPage";
-import ProfilePage from "./pages/ProfilePage";
+import Layout from "./components/Layout/Layout";
+import CalendarPage from "./pages/CalendarPage/CalendarPage";
+import TrackerPage from "./pages/TrackerPage/TrackerPage";
+import TimerPage from "./pages/TimerPage/TimerPage";
+import ProfilePage from "./pages/ProfilePage/ProfilePage";
 
 function App () {
 

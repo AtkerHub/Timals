@@ -1,0 +1,196 @@
+.calendar-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.calendar-form-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.calendar-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.calendar-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.calendar-form-field.is-full {
+  grid-column: 1 / -1;
+}
+
+.calendar-form-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.calendar-form-input {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.calendar-form-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.calendar-form-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  align-self: center;
+  padding-top: 16px;
+}
+
+.calendar-form-checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.calendar-form-reminders {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.calendar-form-reminder-row {
+  display: flex;
+  gap: 8px;
+}
+
+.calendar-form-reminder-row .calendar-form-input {
+  flex: 1;
+}
+
+.calendar-form-reminder-btn {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.calendar-form-reminder-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.calendar-form-reminder-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.calendar-form-reminder-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.calendar-form-reminder-remove {
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+.calendar-form-reminder-remove:hover {
+  color: var(--danger);
+}
+
+.calendar-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.calendar-form-submit {
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.15s, opacity 0.15s;
+}
+
+.calendar-form-submit:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.calendar-form-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.calendar-form-cancel {
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.calendar-form-cancel:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.calendar-form-error {
+  font-size: 13px;
+  color: var(--danger);
+}
+
+@media (max-width: 640px) {
+  .calendar-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-form-checkbox {
+    padding-top: 4px;
+    align-self: flex-start;
+  }
+}

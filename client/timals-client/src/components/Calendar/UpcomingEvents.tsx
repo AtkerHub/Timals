@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { addDays, format, parseISO } from "date-fns";
-import apiClient from "../api/axios";
-import type { CalendarEventSimple } from "../types/models";
+import apiClient from "../../api/axios";
+import type { CalendarEventSimple } from "../../types/models";
+import "./UpcomingEvents.css";
 
 function UpcomingEvents() {
     const [events, setEvents] = useState<CalendarEventSimple[]>([]);
@@ -36,25 +37,30 @@ function UpcomingEvents() {
         fetchUpcomingEvents();
     }, []);
 
-    if (isLoading) return <p>Loading upcoming events...</p>;
-    if (error) return <p>{error}</p>;
+    if (isLoading) return <p className="upcoming-status">Loading upcoming events...</p>;
+    if (error) return <p className="upcoming-error">{error}</p>;
 
     return (
-        <div>
-            <h3>Upcoming Events</h3>
+        <div className="upcoming">
+            <h3 className="upcoming-title">Upcoming Events</h3>
             {events.length > 0 ? (
-                <ul>
+                <ul className="ucpoming-list">
                     {events.map( (event) => (
-                        <li key={`${event.id}-${event.start_time}`}>
-                            <strong>
+                        <li 
+                        key={`${event.id}-${event.start_time}`}
+                        className="upcoming-item"
+                        >
+                            <span className="upcoming-name">
                                 {event.name ?? 'Event'}
-                            </strong> —{' '}
-                            {format(parseISO(event.start_time), 'dd.MM HH:mm')}
+                            </span>
+                            <span className="upcoming-date">
+                                {format(parseISO(event.start_time), 'dd.MM HH:mm')}
+                            </span>
                         </li>
                     ))}
                 </ul>
             ) : (
-                <p>No upcoming events in the next 7 days</p>
+                <p className="upcoming-empty">No upcoming events in the next 7 days</p>
             )}
         </div>
     );
