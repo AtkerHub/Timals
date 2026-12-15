@@ -1,5 +1,5 @@
 import { useState, type SyntheticEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import apiClient from "../../api/axios";
 import { useAuth } from "../../context/AuthContext";
@@ -93,6 +93,13 @@ function Login() {
                     {isLoading ? "Logging in..." : "Sign in"}
                 </button>
             </form>
+
+            <p className="login-footer">
+                Don't have an account?{" "}
+                <Link to="/register" className="login-link">
+                    Create one
+                </Link>
+            </p>
         </div>
     )
 

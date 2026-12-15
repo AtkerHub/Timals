@@ -11,6 +11,7 @@ import CalendarPage from "./pages/CalendarPage/CalendarPage";
 import TrackerPage from "./pages/TrackerPage/TrackerPage";
 import TimerPage from "./pages/TimerPage/TimerPage";
 import ProfilePage from "./pages/ProfilePage/ProfilePage";
+import Register from "./pages/LoginPage/Register";
 
 function App () {
 
@@ -22,6 +23,7 @@ function App () {
 
                 {/* Public Routes*/}
                 <Route path = "/login" element = {<Login/>}/>
+                <Route path = "/register" element = {<Register/>}/>
                 
 
                 {/* Protected Routes */}
