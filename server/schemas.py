@@ -24,7 +24,7 @@ class UserResponse(BaseModel):
 
 class UserUpdate(BaseModel):
     username: str | None = None
-    new_password: str = Field(default = None, min_length = 8, max_length = 72)
+    new_password: str | None = Field(default = None, min_length = 8, max_length = 72)
     first_name: str | None = None
     last_name: str | None = None
 

@@ -435,7 +435,7 @@ async def create_calendar_event(event: CalendarEventCreate, current_user: User =
 @app.patch("/users/me", response_model=UserResponse)
 async def update_user(user_update: UserUpdate, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     db_user = db.scalar(select(User)
-                        .where(User.id == current_user))
+                        .where(User.id == current_user.id))
 
     update_data = user_update.model_dump(exclude_unset=True)
 
