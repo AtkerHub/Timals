@@ -100,7 +100,7 @@ function TimerPresetEditForm( {preset, onPresetUpdated, onCancel}: TimerPresetEd
                 </div>
 
                 <div className="timer-form-field">
-                    <label className="timer-form-label">Cycles (min)</label>
+                    <label className="timer-form-label">Cycles</label>
                     <input 
                     className="timer-form-input"
                     type="number"

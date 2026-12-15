@@ -102,7 +102,7 @@ function Timer( {allowManage = true}: TimerProps) {
                             Cycle: {currentCycle} / {selectedPreset?.cycle}
                         </span>
                     </div>
-                </div>
+                
 
                 <div className="timer-clock">{formatTime(secondsLeft)}</div>
 
@@ -122,6 +122,7 @@ function Timer( {allowManage = true}: TimerProps) {
                     >
                         Reset
                     </button>
+                </div>
                 </div>
                 </>
             ) : (

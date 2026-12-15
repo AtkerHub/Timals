@@ -10,6 +10,8 @@ function Layout() {
         return saved === 'light' ? 'light' : 'dark';
     });
 
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+
     useEffect( () => {
         if (theme === 'light') {
             document.documentElement.setAttribute('data-theme', 'light');
@@ -23,6 +25,10 @@ function Layout() {
         setTheme( (prev) => (prev) === 'dark' ? 'light' : 'dark');
     };
 
+    const closeMenu = () => {
+        setIsMenuOpen(false);
+    }
+
     const getLinkClass = ( {isActive}: {isActive: boolean}) => {
         return isActive ? 'layout-link is-active' : 'layout-link';
     };
@@ -34,16 +40,26 @@ function Layout() {
                 <div className="layout">
                     <header className="layout-header">
                         <div className="layout-header-inner">
-                            <NavLink to="/" className="layout-brand">
+                            <NavLink to="/" className="layout-brand" onClick={closeMenu}>
                                 Timals
                             </NavLink>
                             
-                            <nav className="layout-nav">
-                                <NavLink to="/dashboard" end className={getLinkClass}>Dashboard</NavLink>
-                                <NavLink to="/calendar" className={getLinkClass}>Calendar</NavLink>
-                                <NavLink to="/tracker" className={getLinkClass}>Tracker</NavLink>
-                                <NavLink to="/timer" className={getLinkClass}>Timer</NavLink>
-                                <NavLink to="/profile" className={getLinkClass}>Profile</NavLink>
+                            <nav className={`layout-nav ${isMenuOpen ? 'is-open' : ''}`}>
+                                <NavLink to="/dashboard" end className={getLinkClass} onClick={closeMenu}>
+                                    Dashboard
+                                </NavLink>
+                                <NavLink to="/calendar" className={getLinkClass} onClick={closeMenu}>
+                                    Calendar
+                                </NavLink>
+                                <NavLink to="/tracker" className={getLinkClass} onClick={closeMenu}>
+                                    Tracker
+                                </NavLink>
+                                <NavLink to="/timer" className={getLinkClass} onClick={closeMenu}>
+                                    Timer
+                                </NavLink>
+                                <NavLink to="/profile" className={getLinkClass} onClick={closeMenu}>
+                                    Profile
+                                </NavLink>
                             </nav>
                             
                             <div className="layout-actions">
@@ -54,9 +70,29 @@ function Layout() {
                                 >
                                     {theme === 'dark' ? 'Light mode' : 'Dark mode'}
                                 </button>
+
+                                <button
+                                type="button"
+                                className={`layout-menu-btn ${isMenuOpen} ? 'is-open' : ''`}
+                                onClick={ () => setIsMenuOpen( (prev) => !prev) }
+                                aria-label="Toggle navigation menu"
+                                aria-expanded={isMenuOpen}
+                                >
+                                    <span className="layout-menu-bar"/>
+                                    <span className="layout-menu-bar"/>
+                                    <span className="layout-menu-bar"/>
+                                </button>
                             </div>
                         </div>
                     </header>
+
+                    {isMenuOpen && (
+                        <div
+                        className="layout-backdrop"
+                        onClick={closeMenu}
+                        aria-hidden="true"
+                        />
+                    )}
                     
                     <main className="layout-main">
                         <Outlet />

@@ -5,6 +5,7 @@
 }
 
 .timer-title {
+  text-align: center;
   font-size: 18px;
   font-weight: 600;
   color: var(--text-primary);
@@ -19,7 +20,9 @@
 
 .timer-select {
   flex: 1;
-  min-width: 200px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   padding: 9px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);

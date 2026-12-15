@@ -50,7 +50,7 @@ function Login() {
                     <h1 className="login-brand">Timals</h1>
                     <p className="login-subtitle">Log in to your account</p>
                 </div>
-            </div>
+            
 
             <form className="login-form" onSubmit={handleSubmit}>
                 <div className="login-field">
@@ -100,6 +100,7 @@ function Login() {
                     Create one
                 </Link>
             </p>
+            </div>
         </div>
     )
 

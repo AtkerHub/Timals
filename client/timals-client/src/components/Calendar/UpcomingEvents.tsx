@@ -44,7 +44,7 @@ function UpcomingEvents() {
         <div className="upcoming">
             <h3 className="upcoming-title">Upcoming Events</h3>
             {events.length > 0 ? (
-                <ul className="ucpoming-list">
+                <ul className="upcoming-list">
                     {events.map( (event) => (
                         <li 
                         key={`${event.id}-${event.start_time}`}
