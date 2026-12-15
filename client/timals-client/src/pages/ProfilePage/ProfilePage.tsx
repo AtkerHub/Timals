@@ -23,6 +23,11 @@ function ProfilePage() {
     const [saveError, setSaveError] = useState<string | null>(null);
     const [saveSuccess, setSaveSuccess] = useState<string | null>(null);
 
+    const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+    const [deleteConfirmText, setDeleteConfirmText] = useState('');
+    const [isDeleting, setIsDeleting] = useState(false);
+    const [deleteError, setDeleteError] = useState<string | null>(null);
+
     useEffect( () => {
         const fetchUser = async () => {
             try {
@@ -101,6 +106,21 @@ function ProfilePage() {
             setSaveError('Cant update profile');
         } finally {
             setIsSaving(false);
+        }
+    }
+
+    const handleDeleteAccount = async () => {
+        if (deleteConfirmText !== 'DELETE') return;
+
+        setIsDeleting(true);
+        setDeleteError(null);
+
+        try {
+            await apiClient.delete('users/me');
+            logout();
+        } catch {
+            setDeleteError('Cant delete account');
+            setIsDeleting(false);
         }
     }
 
@@ -262,6 +282,72 @@ function ProfilePage() {
                         </button>
                     </div>
                     </>
+                )}
+            </section>
+
+            <section className="profile-card profile-danger-card">
+                <div className="profile-danger-header">
+                    <h2 className="profile-danger-title">Danger Zone</h2>
+                    <p className="profile-danger">
+                        Permanently delete your account along with all your data. This action cannot be undone.
+                    </p>
+                </div>
+
+                {!showDeleteConfirm ? (
+                    <div className="profile-danger-actions">
+                        <button
+                        type="button"
+                        className="profile-logout-btn"
+                        onClick={ () => {
+                            setShowDeleteConfirm(true);
+                            setDeleteConfirmText('');
+                            setDeleteError(null);
+                        }}
+                        >
+                            Delete Account
+                        </button>
+                    </div>
+                ) : (
+                    <div className="profile-danger-confirm">
+                        <label className="profile-danger-prompt" htmlFor="delete-confirm-input">
+                            Type <strong>DELETE</strong> to confirm account deletion:
+                        </label>
+                        <input
+                        id="delete-confirm-input"
+                        className="profile-input"
+                        type="text"
+                        placeholder="DELETE"
+                        value={deleteConfirmText}
+                        onChange={ (e) => setDeleteConfirmText(e.target.value)}
+                        disabled={isDeleting}
+                        />
+
+                        {deleteError && <p className="profile-error">{deleteError}</p>}
+
+                        <div className="profile-danger-actions">
+                            <button
+                            type="button"
+                            className="profile-delete-solid-btn"
+                            disabled={deleteConfirmText !== 'DELETE' || isDeleting}
+                            onClick={handleDeleteAccount}
+                            >
+                                {isDeleting ? 'Deleting...' : 'Permanently delete'}
+                            </button>
+
+                            <button
+                            type="button"
+                            className="profile-cancel-btn"
+                            disabled={isDeleting}
+                            onClick={ () => {
+                                setShowDeleteConfirm(false);
+                                setDeleteConfirmText('');
+                                setDeleteError(null);
+                            }}
+                            >
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
                 )}
             </section>
         </div>

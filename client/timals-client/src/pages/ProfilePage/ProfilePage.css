@@ -238,3 +238,68 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+
+.profile-danger-card {
+  border-color: var(--danger);
+}
+
+.profile-danger-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profile-danger-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--danger);
+}
+
+.profile-danger-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.profile-danger-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  background-color: var(--danger-soft);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-md);
+}
+
+.profile-danger-prompt {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.profile-danger-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.profile-delete-solid-btn {
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: var(--danger);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity 0.15s;
+}
+
+.profile-delete-solid-btn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.profile-delete-solid-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
