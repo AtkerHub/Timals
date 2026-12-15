@@ -37,6 +37,12 @@ function CalendarEventEditForm( {event, categories, onEventUpdated, onCancel}: C
 
     const handleSubmit = async (e: SyntheticEvent) => {
         e.preventDefault();
+
+        if (endTime < startTime) {
+            setUpdateError('End time cannot be earlier than start time');
+            return;
+        }
+
         setIsUpdating(true);
         setUpdateError(null);
 
@@ -124,6 +130,7 @@ function CalendarEventEditForm( {event, categories, onEventUpdated, onCancel}: C
                     className="calendar-form-input"
                     type="datetime-local" 
                     value={endTime}
+                    min={startTime}
                     onChange={ (e) => setEndTime(e.target.value)}
                     required
                     />

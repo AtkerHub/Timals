@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr, ConfigDict, Field
+from pydantic import BaseModel, EmailStr, ConfigDict, Field, model_validator
 from datetime import date, datetime, time
 
 class UserCreate(BaseModel):
@@ -138,6 +138,12 @@ class CalendarEventCreate(BaseModel):
     place: str | None
     calendarreminders: list[CalendarReminderCreate] | None
 
+    @model_validator(mode="after")
+    def validate_dates(self):
+        if self.end_time < self.start_time:
+            raise ValueError("End time cannot be earlier than start time")
+        return self
+
 class CalendarEventResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -173,3 +179,10 @@ class CalendarEventUpdate(BaseModel):
     note: str | None = None
     place: str | None = None
     calendarreminders: list[CalendarReminderUpdate] | None = None
+
+    @model_validator(mode="after")
+    def validate_dates(self):
+        if self.start_time is not None and self.end_time is not None:
+            if self.end_time < self.start_time:
+                raise ValueError("End time cannot be earlier than start time")
+        return self

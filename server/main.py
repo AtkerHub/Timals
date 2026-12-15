@@ -548,6 +548,15 @@ async def update_calendar_event(event_id: int, event_update: CalendarEventUpdate
     #update_data (dict variable)
     update_data = event_update.model_dump(exclude_unset=True)
 
+    new_start = update_data.get("start_time", db_event.start_time)
+    new_end = update_data.get("end_time", db_event.end_time)
+
+    if new_end < new_start:
+        raise HTTPException(
+            status_code=400,
+            detail="End time cannot be earlier than start time"
+        )
+
     # no nested values (calendar reminders) in update_data 
     # (updated calendar reminders are here) (dict variable)
     incoming_reminders = update_data.pop("calendarreminders", None)

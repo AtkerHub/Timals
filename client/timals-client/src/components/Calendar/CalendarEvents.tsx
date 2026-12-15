@@ -349,8 +349,8 @@ function CalendarEvents( {categories, readOnly = false, showFilters = false}: Ca
             {selectedEvent && !isEditing && (
                 <div className="calendar-details-card">
                     <h4 className="calendar-details-title">{selectedEvent.name ?? 'Event'}</h4>
-                    <p className="calendar-details-meta">Start: {selectedEvent.start_time}</p>
-                    <p className="calendar-details-meta">End: {selectedEvent.end_time}</p>
+                    <p className="calendar-details-meta">Start: {format(parseISO(selectedEvent.start_time), 'HH:mm dd.MM.yyyy')}</p>
+                    <p className="calendar-details-meta">End: {format(parseISO(selectedEvent.end_time), 'HH:mm dd.MM.yyyy')}</p>
                     {selectedEvent.place &&
                     <p className="calendar-details-meta">Place: {selectedEvent.place}</p>}
                     {selectedEvent.note &&

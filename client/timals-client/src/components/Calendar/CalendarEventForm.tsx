@@ -26,6 +26,12 @@ function CalendarEventForm( {categories, onEventAdded}: CalendarEventFormProps) 
 
     const handleSubmit = async (e: SyntheticEvent) => {
         e.preventDefault();
+
+        if (endTime < startTime) {
+            setSubmitError('End time cannot be earlier than start time');
+            return;
+        }
+
         setIsSubmitting(true);
         setSubmitError(null);
 
@@ -81,7 +87,7 @@ function CalendarEventForm( {categories, onEventAdded}: CalendarEventFormProps) 
     const handleStartTimeChange = (newStart: string) => {
         setStartTime(newStart);
 
-        if(!endTime) {
+        if(!endTime || endTime < newStart) {
             setEndTime(newStart);
         }
     }
@@ -137,6 +143,7 @@ function CalendarEventForm( {categories, onEventAdded}: CalendarEventFormProps) 
                     className="calendar-form-input"
                     type="datetime-local" 
                     value={endTime}
+                    min={startTime}
                     onChange={ (e) => setEndTime(e.target.value)}
                     required
                     />
