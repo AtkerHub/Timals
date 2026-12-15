@@ -77,18 +77,27 @@ function CalendarEventForm( {categories, onEventAdded}: CalendarEventFormProps) 
         setReminders( (prev) => prev.filter( (_, index) => index !== indexToRemove));       
     }
 
+    const handleEndTimeChange = (newStart: string) => {
+        setStartTime(newStart);
+
+        if(!endTime) {
+            setEndTime(newStart);
+        }
+    }
+
     return (
         <form onSubmit={handleSubmit}>
             <input type="text" 
             placeholder="Enter Event name"
             value={name}
             onChange={ (e) => setName(e.target.value)}
-            required/>
+            required
+            />
             
             <select 
             value={categoryId} 
             onChange={(e) => setCategoryId(e.target.value)}>
-                <option value="">Brak kategorii</option>
+                <option value="">No category</option>
 
                 {categories.map( (category) => (
                     <option key={category.id} value={category.id}>
@@ -102,19 +111,24 @@ function CalendarEventForm( {categories, onEventAdded}: CalendarEventFormProps) 
             placeholder="Enter start time"
             value={startTime}
             onChange={ (e) => setStartTime(e.target.value)}
-            required/>
+            required
+            />
 
             <input type="datetime-local" 
             placeholder="Enter end time"
             value={endTime}
-            onChange={ (e) => setEndTime(e.target.value)}
-            required/>
-            
-            <input
-            type="checkbox"
-            checked={wholeDay}
-            onChange={ (e) => setWholeDay(e.target.checked)}
+            onChange={ (e) => handleEndTimeChange(e.target.value)}
+            required
             />
+            
+            <label>
+                Whole day
+                <input
+                type="checkbox"
+                checked={wholeDay}
+                onChange={ (e) => setWholeDay(e.target.checked)}
+                />
+            </label>
 
             <select value={repeat} onChange={ (e) => setRepeat(e.target.value)}>
                 <option value="">Dont repeat</option>
@@ -128,13 +142,13 @@ function CalendarEventForm( {categories, onEventAdded}: CalendarEventFormProps) 
             placeholder="Enter note"
             value={note}
             onChange={ (e) => setNote(e.target.value)}
-            required/>
+            />
 
             <input type="text" 
             placeholder="Enter place"
             value={place}
             onChange={ (e) => setPlace(e.target.value)}
-            required/>
+            />
 
             <div>
                 <input

@@ -8,6 +8,7 @@ import CategoryList from "../components/CategoryList";
 import CalendarEvents from "../components/CalendarEvents";
 import Timer from "../components/Timer";
 import { useCategories } from "../context/CategoryContext";
+import UpcomingEvents from "../components/UpcomingEvents";
 
 function Dashboard() {
     const { logout } = useAuth();
@@ -64,6 +65,11 @@ function Dashboard() {
 
         <br/>
 
+        <CalendarEvents categories={categories} readOnly />
+        <UpcomingEvents/>
+
+        <br/>
+
         <h2>Categories</h2>
         <CategoryForm onCategoryAdded={handleAddCategory}/>
 
@@ -73,7 +79,6 @@ function Dashboard() {
         
         <Timer allowManage={false}/>
 
-        <br/>
 
         </>
     );
