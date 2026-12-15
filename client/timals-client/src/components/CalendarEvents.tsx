@@ -8,9 +8,10 @@ import CalendarEventEditForm from "./CalendarEventEditForm";
 interface CalendarEventsProps {
     categories: Category[],
     readOnly?: boolean,
+    showFilters?: boolean,
 }
 
-function CalendarEvents( {categories, readOnly = false}: CalendarEventsProps ) {
+function CalendarEvents( {categories, readOnly = false, showFilters = false}: CalendarEventsProps ) {
     const [events, setEvents] = useState<CalendarEventSimple[]>([]);
 
     const [isLoading, setIsLoading] = useState(true);
@@ -30,6 +31,22 @@ function CalendarEvents( {categories, readOnly = false}: CalendarEventsProps ) {
     const [isLoadingDetails, setIsLoadingDetails] = useState(false);
     const [isEditing, setIsEditing] = useState(false);
     const [isDeleting, setIsDeleting] = useState(false);
+
+    const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);
+    const [selectedWeekDays, setSelectedWeekDays] = useState<number[]>([]);
+
+    const weekDayFilters = [
+        { label: 'Mon', value: 1 },
+        { label: 'Tue', value: 2 },
+        { label: 'Wed', value: 3 },
+        { label: 'Thu', value: 4 },
+        { label: 'Fri', value: 5 },
+        { label: 'Sat', value: 6 },
+        { label: 'Sun', value: 0 },
+    ];
+
+    const hasActiveFilters =
+        selectedCategoryIds.length > 0 || selectedWeekDays.length > 0;
 
     const fetchEvents = async () => {
         try {
@@ -58,9 +75,11 @@ function CalendarEvents( {categories, readOnly = false}: CalendarEventsProps ) {
         return isWithinInterval(day, {start, end});
     }
 
-    const selectedDayEvents = events.filter( (event) => 
-        isEventOnDay(event, selectedDate)
-    );
+    const isCategoryMatch = (event: CalendarEventSimple) => {
+        if (selectedCategoryIds.length === 0) return true;
+
+        return event.category_id !== null && selectedCategoryIds.includes(event.category_id);
+    }
 
     const sortedEvents = [...events].sort( (a, b) => {
         const startDiff = a.start_time.localeCompare(b.start_time);
@@ -69,6 +88,20 @@ function CalendarEvents( {categories, readOnly = false}: CalendarEventsProps ) {
         
         return b.end_time.localeCompare(a.end_time);
     })
+
+    const selectedDayEvents = sortedEvents.filter( (event) => 
+        isEventOnDay(event, selectedDate)
+    );
+
+    const toggleCategory = (categoryId: number) => {
+        setSelectedCategoryIds( (prev) => 
+        prev.includes(categoryId) ? prev.filter( (id) => id !== categoryId) : [...prev, categoryId])
+    }
+
+    const toggleWeekDay = (dayIndex: number) => {
+        setSelectedWeekDays( (prev) => 
+        prev.includes(dayIndex) ? prev.filter( (id) => id !== dayIndex) : [...prev, dayIndex])
+    }
 
     const handleSelectEvent = async (eventId: number) => {
         setIsLoadingDetails(true);
@@ -113,7 +146,75 @@ function CalendarEvents( {categories, readOnly = false}: CalendarEventsProps ) {
         {!readOnly && (
             <CalendarEventForm categories={categories} onEventAdded={fetchEvents}/>
         )}
+
+        {showFilters && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '12px' }}>
+                {/* Category Filter */}
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
+                    <span style={{ fontSize: '13px', fontWeight: 'bold' }}>Categories:</span>
+                    {categories.map( (cat) => {
+                        const isActive = selectedCategoryIds.includes(cat.id);
+                        return (
+                            <button
+                                key={cat.id}
+                                type="button"
+                                onClick={() => toggleCategory(cat.id)}
+                                style={{
+                                    padding: '4px 10px',
+                                    borderRadius: '12px',
+                                    border: '1px solid #555',
+                                    cursor: 'pointer',
+                                    backgroundColor: isActive ? '#2563eb' : 'transparent',
+                                    color: isActive ? '#fff' : 'inherit',
+                                }}
+                            >
+                                {cat.name}
+                            </button>
+                        );
+                    })}
+                </div>
+
+                {/* Week Day Filter */}
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
+                    <span style={{ fontSize: '13px', fontWeight: 'bold' }}>Days:</span>
+                    {weekDayFilters.map( (wd) => {
+                        const isActive = selectedWeekDays.includes(wd.value);
+                        return (
+                            <button
+                                key={wd.value}
+                                type="button"
+                                onClick={ () => toggleWeekDay(wd.value)}
+                                style={{
+                                    padding: '4px 8px',
+                                    borderRadius: '12px',
+                                    border: '1px solid #555',
+                                    cursor: 'pointer',
+                                    backgroundColor: isActive ? '#2563eb' : 'transparent',
+                                    color: isActive ? '#fff' : 'inherit',
+                                }}
+                            >
+                                {wd.label}
+                            </button>
+                        );
+                    })}
+
+                    {hasActiveFilters && (
+                        <button
+                            type="button"
+                            onClick={ () => {
+                                setSelectedCategoryIds([]);
+                                setSelectedWeekDays([]);
+                            }}
+                            style={{ marginLeft: '8px', fontSize: '12px', cursor: 'pointer' }}
+                        >
+                            Clear filters
+                        </button>
+                    )}
+                </div>
+            </div>
+        )}
         
+        {/* Month Display Change */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
             <button onClick={ () => setCurrentMonth( (prev) => subMonths(prev, 1) ) }>&lt;</button>
             <button onClick={ () => setCurrentMonth(new Date())}>Today</button>
@@ -130,9 +231,9 @@ function CalendarEvents( {categories, readOnly = false}: CalendarEventsProps ) {
         
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)'}}>
             {days.map( (day) => {
-                const dayEvents = sortedEvents.filter( (event) =>
-                isEventOnDay(event, day)
-            );
+                const isDayAllowed = selectedWeekDays.length === 0 || selectedWeekDays.includes(day.getDay());
+                
+                const dayEvents = sortedEvents.filter((event) => isEventOnDay(event, day)) ;
 
             const isCurrentMonth = isSameMonth(day, currentMonth);
             const isSelected = isSameDay(day, selectedDate);
@@ -152,7 +253,7 @@ function CalendarEvents( {categories, readOnly = false}: CalendarEventsProps ) {
                     cursor: 'pointer',
                     borderTop: '1px solid #333',
                     backgroundColor: isSelected ? 'rgba(37, 99, 235, 0.15)' : 'transparent',
-                    opacity: isCurrentMonth ? 1 : 0.4,
+                    opacity: !isDayAllowed ? 0.25 : (isCurrentMonth ? 1 : 0.4),
                 }}
                 >
                     <div style={{ fontWeight: isTodayDate ? 'bold' : 'normal'}}>
@@ -163,6 +264,8 @@ function CalendarEvents( {categories, readOnly = false}: CalendarEventsProps ) {
                         const isStart = isSameDay(day, parseISO(event.start_time));
                         const isEnd = isSameDay(day, parseISO(event.end_time));
                         const isMonday = day.getDay() === 1;
+
+                        const matchesCategory = isCategoryMatch(event);
 
                         let borderRadius = '0';
                         if (isStart && isEnd) borderRadius = '4px';
@@ -183,6 +286,7 @@ function CalendarEvents( {categories, readOnly = false}: CalendarEventsProps ) {
                             overflow: 'hidden',
                             textOverflow: 'ellipsis',
                             whiteSpace: 'nowrap',
+                            opacity: matchesCategory ? 1 : 0.25,
                         }}
                         >
                             {isStart || isMonday ? (event.name ?? 'Event') : '\u00A0'}
@@ -201,13 +305,15 @@ function CalendarEvents( {categories, readOnly = false}: CalendarEventsProps ) {
             })}
         </div>
 
+        {/* Events in selected day*/}
         <div style={{ marginTop: '20px' }}>
             <h3>Events {format(selectedDate, 'dd.MM.yyyy')}</h3>
 
             {selectedDayEvents.length > 0 ? (
                 <ul>
                     {selectedDayEvents.map( (event) => (
-                        <li key={`${event.id}-${event.start_time}`}>
+                        <li key={`${event.id}-${event.start_time}`}
+                        style={{ opacity: isCategoryMatch(event) ? 1 : 0.25 }}>
                             <button type="button" onClick={ () => handleSelectEvent(event.id)}>
                                 {event.name ?? 'Event'} ( {format(parseISO(event.start_time), 'HH:mm')} )
                             </button>
@@ -220,6 +326,7 @@ function CalendarEvents( {categories, readOnly = false}: CalendarEventsProps ) {
 
             {isLoadingDetails && <p>Loading details...</p>}
 
+            {/* Event Edit Form */}
             {!readOnly && selectedEvent && isEditing && (
                 <CalendarEventEditForm
                 event={selectedEvent}

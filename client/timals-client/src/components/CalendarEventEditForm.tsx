@@ -129,14 +129,12 @@ function CalendarEventEditForm( {event, categories, onEventUpdated, onCancel}: C
             placeholder="Enter note"
             value={note}
             onChange={ (e) => setNote(e.target.value)}
-            required
             />
 
             <input type="text" 
             placeholder="Enter place"
             value={place}
             onChange={ (e) => setPlace(e.target.value)}
-            required
             />
 
             <div>
